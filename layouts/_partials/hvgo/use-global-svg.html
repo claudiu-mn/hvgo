@@ -1,0 +1,35 @@
+{{- /*
+
+Renders an `svg` element that loads, with a `use` child, a global SVG resource.
+
+@param {string} [path] The path to the SVG resource; required.
+
+@see "layouts/_partials/use-svg.html" for the complete list of optional parameters. 
+
+*/}}
+
+{{- $url := urls.Parse (index . "path") -}}
+
+{{- $res := resources.Get $url.Path -}}
+
+{{- if not $res -}}
+  {{- int (printf "couldn't resolve %q." $url.Path) -}}
+{{- end -}}
+
+{{- $mediaType := lower $res.MediaType -}}
+{{- $mediaTypeReq := "image/svg+xml" -}}
+{{- if not (eq $mediaType $mediaTypeReq) -}}
+  {{- int (printf
+    "%q should be a %q, instead is a %q." $url.Path $mediaTypeReq $mediaType
+  ) -}}
+{{- end -}}
+
+{{- with $res | minify | fingerprint -}}
+  {{- $maybeFrag :=
+    cond $url.Fragment (delimit (slice "#" $url.Fragment) "") ""
+  -}}
+
+  {{- partial "hvgo/use-svg.html" (merge $ (dict
+    "href" (print .RelPermalink $maybeFrag)
+  )) -}}
+{{- end -}}

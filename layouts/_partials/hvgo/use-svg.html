@@ -1,0 +1,55 @@
+{{/*
+
+Renders an `svg` element ("the root") that loads, with a `use` child, a target SVG file.
+
+@param {string} [href] The location of the target file; required.
+
+@param {string} [width] The root's `width` attribute value; optional.
+@param {string} [height] The root's `height` attribute value; optional.
+@param {string} [viewBox] The root's `viewBox` attribute value; optional.
+
+@param {string} [role] The root's `role` attribute value; optional.
+@param {string} [id] The root's `id` attribute value; optional.
+@param {string} [class] The root's `class` attribute value; optional.
+@param {string} [title] The inner text of the child `title`; optional.
+@param {string} [titleId] The `id` attribute value of the child `title`; optional. 
+@param {string} [desc] The inner text of the child `desc`; optional.
+@param {string} [descId] The `id` attribute value of the child `desc`; optional.
+@param {bool} [ariaHidden] The root's `aria-hidden` attribute value; optional.
+@param {bool} [focusable] The root's `focusable` attribute value; optional.
+@param {string} [ariaLabelledBy] The root's `aria-labelledby` attribute value; optional.
+
+*/}}
+
+<svg
+  {{ if isset . `role` }} role="{{ .role }}" {{ end }}
+  {{ if isset . `id` }} id="{{ .id }}" {{ end }}
+  {{ if isset . `class` }} class="{{ .class }}" {{ end }}
+  {{ if isset . `width` }} width="{{ .width }}" {{ end }}
+  {{ if isset . `height` }} height="{{ .height }}" {{ end }}
+  {{ if isset . `viewBox` }} viewBox="{{ .viewBox }}" {{ end }}
+  {{ if isset . `ariaHidden` }} aria-hidden="{{ .ariaHidden }}" {{ end }}
+  {{ if isset . `focusable` }} focusable="{{ .focusable }}" {{ end }}
+  {{ if isset . `ariaLabelledBy` }}
+    aria-labelledby="{{ .ariaLabelledBy }}"
+  {{ end }}>
+  {{ if isset . `title` }}
+    <title {{ if isset . `titleId` }} id="{{ .titleId }}" {{ end }}>{{ .title }}</title>
+  {{ end }}
+  {{ if isset . `desc` }}
+    <desc {{ if isset . `descId` }} id="{{ .descId }}" {{ end }}>{{ .desc }}</desc>
+  {{ end }}
+  <use href="{{- .href -}}" xlink:href="{{- .href -}}"></use>
+</svg>
+
+{{/*
+
+Thanks to
+
+https://stackoverflow.com/a/59563793
+https://stackoverflow.com/users/grahamthedev
+
+https://www.deque.com/blog/creating-accessible-svgs/
+by Carrie Fisher on 2019-01-10
+
+*/}}

@@ -1,0 +1,25 @@
+{{- /*
+
+Embeds a global SVG resource.
+
+@param {string} [path] The path to the SVG resource; required.
+
+*/}}
+
+{{- $path := .Get "path" | string -}}
+
+{{- $res := resources.Get $path -}}
+
+{{- if not $res -}}
+  {{- int (printf "couldn't resolve %q." $path) -}}
+{{- end -}}
+
+{{- $mediaType := lower $res.MediaType -}}
+{{- $mediaTypeReq := "image/svg+xml" -}}
+{{- if not (eq $mediaType $mediaTypeReq) -}}
+  {{- int (printf
+    "%q should be a %q, instead is a %q." $path $mediaTypeReq $mediaType
+  ) -}}
+{{- end -}}
+
+{{- with $res | minify -}} {{- .Content | safeHTML -}} {{- end -}}

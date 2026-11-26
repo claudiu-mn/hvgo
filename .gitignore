@@ -1,0 +1,7 @@
+.tool-versions
+
+.vscode
+
+example/public
+example/resources
+example/.hugo_build.lock

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.Title }}</title>
+  <link rel="stylesheet" href="{{ (resources.Get `css/main.css` | css.Build | fingerprint).RelPermalink }}">
+</head>
+<body>
+  <main>
+    {{ .Content }}
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Hvgo examples'
+disableKinds = ['taxonomy', 'sitemap']
+[outputs]
+  home = ['html']
+
+[module]
+  [[module.imports]]
+    path = 'github.com/claudiu-mn/hvgo'
+    version = 'v1.0.0'
